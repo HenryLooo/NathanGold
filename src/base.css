@@ -1,0 +1,18 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+body { margin: 0; font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.loading { padding: 40px; }
+.demobar { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 32px; padding: 0 16px; background: #e8ebf7; color: #0a1440; font: 500 12px 'Plus Jakarta Sans Variable', sans-serif; }
+.demobar span { display: flex; align-items: center; white-space: nowrap; }
+.demobar a { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; color: inherit; text-decoration: none; }
+.demobar a:hover { text-decoration: underline; }
+.demobar a[aria-current] { font-weight: 800; box-shadow: inset 0 -3px #0b1a6b; }
+.demobar a:focus-visible { outline: 2px solid #3454ff; outline-offset: -2px; }
+
+/* Nothing keeps the browser's own look: controls and scrollbars are ours. */
+button, input { font: inherit; appearance: none; -webkit-appearance: none; margin: 0; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+a { -webkit-tap-highlight-color: transparent; }
+input { caret-color: currentColor; }
+input:-webkit-autofill { -webkit-text-fill-color: var(--ui-ink); box-shadow: inset 0 0 0 100px var(--ui-surface); }
+html { scrollbar-color: #4a5bb8 #071158; scrollbar-width: thin; }
+.ui-list, .ui-dialog { scrollbar-color: var(--ui-muted) transparent; scrollbar-width: thin; }

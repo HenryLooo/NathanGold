@@ -1,0 +1,72 @@
+:root {
+  --ui-surface: #fff; --ui-ink: #0a1440; --ui-muted: #59618a; --ui-line: #d5d9ea; --ui-soft: #eef1fa;
+  --ui-accent: #0b1a6b; --ui-on-accent: #fff; --ui-focus: #3454ff; --ui-radius: 10px; --ui-height: 48px; --ui-bad: #b3261e;
+}
+.ui-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ui-field { position: relative; min-width: 0; }
+.ui-label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 500; color: var(--ui-muted); }
+.ui-control { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: var(--ui-height); padding: 0 14px; box-sizing: border-box; border: 1px solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-ink); font: inherit; font-size: 1rem; text-align: left; }
+button.ui-control { cursor: pointer; }
+.ui-control > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-control svg { flex: none; }
+.ui-control[data-error] { border-color: var(--ui-bad); }
+.ui-control:focus-visible, .ui-number:focus-within, .ui-seg button:focus-visible, .ui-acc button:focus-visible, .ui-close:focus-visible, .ui-chart:focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
+.ui-error { margin: 6px 0 0; font-size: .875rem; color: var(--ui-bad); }
+
+.ui-list { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; min-width: 100%; overflow: auto; margin: 0; padding: 6px; box-sizing: border-box; list-style: none; border: 1px solid var(--ui-line); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-ink); box-shadow: 0 14px 36px rgb(3 11 69 / .2); }
+.ui-list-up { top: auto; bottom: calc(var(--ui-height) + 6px); }
+.ui-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 42px; padding: 0 10px; border-radius: calc(var(--ui-radius) - 4px); cursor: pointer; white-space: nowrap; }
+.ui-list li[data-active] { background: var(--ui-soft); }
+.ui-list li[aria-selected=true] { font-weight: 700; }
+.ui-list small { color: var(--ui-muted); font-weight: 400; }
+
+.ui-seg { display: flex; padding: 4px; gap: 2px; border-radius: var(--ui-radius); background: var(--ui-soft); }
+.ui-seg button { flex: 1; min-height: 40px; padding: 0 14px; border: 0; border-radius: calc(var(--ui-radius) - 3px); background: none; color: var(--ui-muted); font: inherit; font-size: .9375rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ui-seg button[aria-checked=true] { background: var(--ui-accent); color: var(--ui-on-accent); }
+
+.ui-number { padding: 0 4px; gap: 4px; }
+.ui-number:not(:has(button)) { padding: 0 14px; }
+.ui-number input { flex: 1; min-width: 0; width: 100%; height: calc(var(--ui-height) - 2px); border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; outline: 0; }
+.ui-number:has(button) input { text-align: center; }
+.ui-number button { flex: none; width: 40px; height: 40px; border: 0; border-radius: calc(var(--ui-radius) - 3px); background: var(--ui-soft); color: inherit; font: inherit; font-size: 1.25rem; cursor: pointer; }
+.ui-affix { flex: none; color: var(--ui-muted); font-size: .9375rem; }
+.ui-date { display: grid; grid-template-columns: 1fr 1.7fr 1.25fr; gap: 8px; }
+.ui-date > .ui-label { grid-column: 1 / -1; margin-bottom: -2px; }
+
+.ui-acc > div { border-bottom: 1px solid var(--ui-line); }
+.ui-acc h3 { margin: 0; font: inherit; }
+.ui-acc button { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; min-height: 60px; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.ui-acc i { position: relative; flex: none; width: 14px; height: 14px; }
+.ui-acc i::before, .ui-acc i::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: currentColor; transition: transform .25s; }
+.ui-acc i::after { transform: rotate(90deg); }
+.ui-acc [data-open] i::after { transform: none; }
+.ui-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s; }
+.ui-acc [data-open] .ui-acc-body { grid-template-rows: 1fr; }
+.ui-acc-body > div { overflow: hidden; }
+.ui-acc-body p { margin: 0; padding: 0 34px 20px 0; max-width: 65ch; line-height: 1.6; }
+
+.ui-scrim { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(3 8 40 / .55); animation: ui-fade .2s; }
+.ui-dialog { width: 100%; max-width: 460px; max-height: 100%; overflow: auto; padding: 22px; box-sizing: border-box; border-radius: 18px; background: var(--ui-surface); color: var(--ui-ink); outline: 0; }
+.ui-dialog > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ui-dialog h2 { margin: 0; font-size: 1.25rem; }
+.ui-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ui-soft); color: inherit; cursor: pointer; }
+@media (max-width: 560px) {
+  .ui-scrim { place-items: end center; padding: 32px 0 0; }
+  .ui-dialog { border-radius: 18px 18px 0 0; padding-bottom: max(22px, env(safe-area-inset-bottom)); animation: ui-up .28s cubic-bezier(.2, .8, .2, 1); }
+}
+@keyframes ui-fade { from { opacity: 0; } }
+@keyframes ui-up { from { transform: translateY(40%); } }
+
+.ui-chart { position: relative; border-radius: 4px; touch-action: pan-y; cursor: crosshair; }
+.ui-chart svg { display: block; overflow: visible; }
+.ui-grid { stroke: var(--ui-line); }
+.ui-cross { stroke: var(--ui-muted); }
+.ui-dot { stroke: var(--ui-surface); stroke-width: 2; }
+.ui-tick { fill: var(--ui-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ui-tip { position: absolute; top: 4px; z-index: 5; padding: 8px 12px; border: 1px solid var(--ui-line); border-radius: 8px; background: var(--ui-surface); color: var(--ui-ink); font-size: .8125rem; line-height: 1.5; pointer-events: none; white-space: nowrap; }
+.ui-tip > span { color: var(--ui-muted); }
+.ui-tip div { display: flex; align-items: center; gap: 6px; }
+.ui-tip i { width: 10px; height: 3px; border-radius: 2px; }
+.ui-tip em { font-style: normal; color: var(--ui-muted); }
+.ui-tip b { margin-left: auto; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { [class^=ui-], [class^=ui-] * { animation: none !important; transition: none !important; } }
